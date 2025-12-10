@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - FitCoach</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/progress.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span>💪</span>
+                <span class="logo-text">FitCoach</span>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn-secondary">← Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="progress-container">
+        <main class="progress-main">
+            <div class="progress-header">
+                <h1>Weekly Progress Tracking</h1>
+                <p>Monitor your daily metrics and celebrate your wins! 🎉</p>
+            </div>
+
+            <section class="week-selector">
+                <button id="prevWeek" class="btn-secondary">← Previous Week</button>
+                <span id="weekDisplay" class="week-display">This Week</span>
+                <button id="nextWeek" class="btn-secondary">Next Week →</button>
+            </section>
+
+            <section class="metrics-input-section">
+                <h2>Log Your Daily Metrics</h2>
+                <div class="day-selector">
+                    <div id="dayButtons" class="day-buttons">
+                        <!-- Dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="metrics-form">
+                    <h3 id="selectedDayLabel">Select a day to log metrics</h3>
+                    
+                    <div class="form-group">
+                        <label for="steps">Steps</label>
+                        <input type="number" id="steps" placeholder="e.g., 8000" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="water">Water Intake (glasses)</label>
+                        <input type="number" id="water" placeholder="e.g., 8" min="0" step="0.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calories">Calories Burned</label>
+                        <input type="number" id="calories" placeholder="e.g., 500" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sleep">Sleep Hours</label>
+                        <input type="number" id="sleep" placeholder="e.g., 7.5" min="0" max="24" step="0.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes (optional)</label>
+                        <textarea id="notes" placeholder="Add any notes about your day..." rows="3"></textarea>
+                    </div>
+
+                    <button id="saveMetrics" class="btn-primary btn-full">Save Metrics</button>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <h2>This Week's Overview</h2>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>📊 Steps</h3>
+                        <canvas id="stepsChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>💧 Water Intake</h3>
+                        <canvas id="waterChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>🔥 Calories Burned</h3>
+                        <canvas id="caloriesChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>😴 Sleep Hours</h3>
+                        <canvas id="sleepChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="summary-section">
+                <h2>Weekly Summary & Suggestions</h2>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>💪 Effort Level</h3>
+                        <p id="effortLevel" class="summary-text">Great job! Keep it up!</p>
+                    </div>
+                    <div class="summary-card goals-card">
+                        <h3>🎯 Goals Progress</h3>
+                        <div class="goals-container">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-label">
+                                    <span>Overall Progress</span>
+                                    <span id="progressPercent" class="percent-text">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <p id="goalsProgress" class="goals-message">Keep logging to track goals!</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>💡 Coach Tip</h3>
+                        <p id="coachTip" class="summary-text">Stay consistent with your routine.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <a href="chat.html" class="btn-primary">Ask Coach for Tips</a>
+                <a href="dashboard.html" class="btn-secondary">Back to Dashboard</a>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/progress.js"></script>
+</body>
+</html>

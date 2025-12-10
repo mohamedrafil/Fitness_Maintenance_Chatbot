@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FitCoach</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span>💪</span>
+                <span class="logo-text">FitCoach</span>
+            </div>
+            <div class="nav-links">
+                <span id="userGreeting" class="user-greeting"></span>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+                <li><a href="chat.html">💬 Chat Coach</a></li>
+                <li><a href="progress.html">📈 Progress</a></li>
+                <li><a href="#" id="profileLink">⚙️ Edit Profile</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <h1>Welcome, <span id="userName">User</span>! 👋</h1>
+                    <p id="motivationText" class="motivation"></p>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <h2>Your Quick Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-content">
+                            <p class="stat-label">BMI</p>
+                            <p class="stat-value" id="bmiValue">--</p>
+                            <p class="stat-category" id="bmiCategory"></p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏃</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Last Week Steps</p>
+                            <p class="stat-value" id="stepsValue">--</p>
+                            <p class="stat-category"></p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Water Intake</p>
+                            <p class="stat-value" id="waterValue">--</p>
+                            <p class="stat-category">this week</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">😴</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Avg Sleep</p>
+                            <p class="stat-value" id="sleepValue">--</p>
+                            <p class="stat-category">per night</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recommendations-section">
+                <h2>Your Personal Recommendations</h2>
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <div class="rec-icon">🏋️</div>
+                        <h3>Next Workout</h3>
+                        <p id="nextWorkout" class="rec-text">Loading...</p>
+                        <a href="chat.html" class="btn-small">Get Details</a>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="rec-icon">🥗</div>
+                        <h3>Meal Suggestion</h3>
+                        <p id="mealSuggestion" class="rec-text">Loading...</p>
+                        <a href="chat.html" class="btn-small">Ask Coach</a>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="rec-icon">🎯</div>
+                        <h3>This Week's Goal</h3>
+                        <p id="weeklyGoal" class="rec-text">Loading...</p>
+                        <a href="progress.html" class="btn-small">Track Progress</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-buttons">
+                <a href="chat.html" class="btn-primary btn-lg">Start Chat with Coach</a>
+                <a href="progress.html" class="btn-secondary btn-lg">View Full Progress</a>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="modal-close" onclick="closeEditProfileModal()">&times;</button>
+            </div>
+            <form id="editProfileForm" class="profile-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAge">Age</label>
+                        <input type="number" id="profileAge" name="age" min="10" max="120">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileGender">Gender</label>
+                        <select id="profileGender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" name="email" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileWeight">Weight (kg)</label>
+                        <input type="number" id="profileWeight" name="weight" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileHeight">Height (cm)</label>
+                        <input type="number" id="profileHeight" name="height" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileGoal">Fitness Goal</label>
+                        <select id="profileGoal" name="goal">
+                            <option value="">Select Goal</option>
+                            <option value="Weight Loss">Weight Loss</option>
+                            <option value="Muscle Gain">Muscle Gain</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Endurance">Endurance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileDiet">Diet Preference</label>
+                        <select id="profileDiet" name="diet_preference">
+                            <option value="">Select Diet</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Keto">Keto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="profileMessage" class="profile-message"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">💾 Save Changes</button>
+                    <button type="button" class="btn-secondary" onclick="resetProfileForm()">↻ Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

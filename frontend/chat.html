@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Coach - FitCoach</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="chat-layout">
+        <!-- Chat Sidebar (ChatGPT style) -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-header">
+                <button id="newChatBtn" class="new-chat-btn">
+                    <span>➕</span> New Chat
+                </button>
+            </div>
+
+            <nav class="chat-history-container">
+                <div class="history-section">
+                    <h3>Today</h3>
+                    <ul id="todayHistory" class="history-list">
+                        <!-- Chat history items will be added here -->
+                    </ul>
+                </div>
+                <div class="history-section">
+                    <h3>Previous</h3>
+                    <ul id="previousHistory" class="history-list">
+                        <!-- Older chat history items -->
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="dashboard.html" class="sidebar-link">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="progress.html" class="sidebar-link">
+                    <span>📈</span> Progress
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <span>⚙️</span> Settings
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div class="chat-header-content">
+                    <h1>💬 FitCoach Chat</h1>
+                    <p>Your personal fitness coach</p>
+                </div>
+            </div>
+
+            <div class="chat-body">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message coach-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hi! I'm your FitCoach. I'm here to help you with personalized workout plans, diet recommendations, and fitness advice. What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="suggested-queries" id="suggestedQueries">
+                    <h4>Quick Questions:</h4>
+                    <div class="query-buttons">
+                        <button class="query-btn" onclick="sendMessage('Create a 30-day weight loss plan for me')">📋 30-Day Plan</button>
+                        <button class="query-btn" onclick="sendMessage('Suggest a diet for muscle gain')">🥗 Muscle Gain Diet</button>
+                        <button class="query-btn" onclick="sendMessage('Give me a 20-minute home workout')">⚡ Quick Workout</button>
+                        <button class="query-btn" onclick="sendMessage('How many calories should I eat daily?')">🔥 Calorie Intake</button>
+                    </div>
+                </div>
+
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chatForm" class="chat-form">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Ask your fitness coach..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="sendBtn" class="send-btn">Send</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
